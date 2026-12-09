@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" />
+    <PackageReference Include="CsvHelper" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="QRCoder" />
+    <PackageReference Include="QuestPDF" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Fontes OFL embarcadas: o PDF fica idêntico em qualquer SO, sem depender de fontes instaladas. -->
+    <EmbeddedResource Include="Pdf\Fontes\*.ttf" LogicalName="Fontes.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GeradorCertificados.Tests" />
+  </ItemGroup>
+
+</Project>
