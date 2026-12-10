@@ -67,6 +67,15 @@ docker run -p 8080:8080 \
   gerador-certificados
 ```
 
+### Com Docker Compose
+
+```bash
+cp .env.example .env
+sed -i "s|^CHAVE_HMAC=.*|CHAVE_HMAC=$(openssl rand -base64 32)|" .env
+docker compose up -d --build
+# abre http://localhost:8080/scalar/v1
+```
+
 Sem chave configurada, a API **não sobe** (falha na inicialização com uma mensagem explicando como gerar uma). É de propósito: um certificado assinado com chave padrão não prova nada.
 
 ### Configuração

@@ -1,0 +1,29 @@
+name: gerador-certificados
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gerador-certificados:latest
+    container_name: gerador-certificados-api
+    restart: unless-stopped
+    ports:
+      - "${PORTA:-8080}:8080"
+    environment:
+      # Obrigatória: sem chave a API não sobe. Gere com: openssl rand -base64 32
+      CodigoValidacao__Chaves__1: ${CHAVE_HMAC:?Defina CHAVE_HMAC no .env (openssl rand -base64 32)}
+      CodigoValidacao__ChaveAtiva: ${CHAVE_ATIVA:-1}
+      Publicacao__UrlBase: ${URL_BASE:-http://localhost:8080/}
+      Limites__TamanhoMaximoArquivoBytes: ${TAMANHO_MAXIMO_ARQUIVO_BYTES:-5242880}
+      Limites__MaximoLinhasPorLote: ${MAXIMO_LINHAS_POR_LOTE:-500}
+      Limites__RequisicoesPorMinuto: ${REQUISICOES_POR_MINUTO:-30}
+    # Imagem chiseled e sem estado: o sistema de arquivos pode ser somente leitura.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # O HEALTHCHECK já vem do Dockerfile (o próprio binário com --healthcheck).
